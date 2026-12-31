@@ -10,7 +10,7 @@ Each user is one person who keeps their own list. The product is a REST API and 
 
 - **Account:** register, log in, log out, get the current user.
 - **Media items:** create, view, edit and delete items in the user's own list.
-- **List:** view items page by page, filter them by status and sort them by rating.
+- **List:** view items page by page, filter them by status and type, and sort them by rating.
 
 There are no other features in scope.
 
@@ -48,4 +48,4 @@ The product owner has not decided these. "Now" describes the current code, not a
 3. Can users set the completion date themselves, for example for a book they read last year? Now: no, the server sets the current time.
 4. Can users remove a rating and keep the item completed? Now: no, they can only change it.
 5. Can a list contain two items with the same title and type? Now: yes.
-6. How do users find items: a filter by type, a search by title, another sort order? Now: the filter by status and sorting by rating.
+6. How do users find items: a search by title, another sort order? Now: the filters by status and type, and sorting by rating.

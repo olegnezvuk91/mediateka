@@ -39,7 +39,7 @@ npm run format:check
 - `validate` writes the parsed body to `req.body`, but the parsed query and params to `res.locals.query` and `res.locals.params`. `req.query` and `req.params` keep the raw strings.
 - Include `userId` in the `where` of every media query. Another user's item must give the same 404 as an item that does not exist.
 - For a 400 on a specific field, throw a `ZodError` with a `path`, as `applyCompletionRule` does. `createError(400)` reports the message under `errors.body`.
-- Body schemas are strict, but `listMediaQuerySchema` drops unknown parameters without an error: `GET /media?type=book` returns all types.
+- Body schemas are strict, but `listMediaQuerySchema` drops unknown parameters without an error: `GET /media?genre=drama` returns the same list as `GET /media`.
 - The database has no checks for the rating range, the title length or the enum values. A direct Prisma write, such as in `prisma/seed.ts`, skips these rules.
 - `generated/prisma` is generated and not in git. Change `prisma/schema.prisma`, then regenerate the client.
 - Tests use a real SQLite file, `test.db`. A test file that uses the database clears the users in `beforeEach`; sessions and media items are deleted by cascade.

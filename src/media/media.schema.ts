@@ -31,6 +31,7 @@ export const updateMediaSchema = z
 export const listMediaQuerySchema = z
   .object({
     status: mediaStatusSchema.optional(),
+    type: mediaTypeSchema.optional(),
     sortBy: z.enum(["rating"]).optional(),
     // No default here: the check below must see that the client sent it.
     sortOrder: z.enum(["asc", "desc"]).optional(),

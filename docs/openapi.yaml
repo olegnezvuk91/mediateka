@@ -173,7 +173,7 @@ paths:
 
         With `sortBy=rating`, items are sorted by rating. Items without a rating are always last, and items with the same rating are listed the newest first.
 
-        Unknown query parameters are ignored without an error. For example, `GET /media?type=book` returns items of all types.
+        Unknown query parameters are ignored without an error. For example, `GET /media?genre=drama` returns the same list as `GET /media`.
       security:
         - session: []
       parameters:
@@ -182,6 +182,11 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: Return only items of this type. Can be combined with `status`.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: sortBy
           in: query
           description: Sort items by this field. Without it, the newest items come first.
@@ -238,6 +243,13 @@ paths:
                     errors:
                       status:
                         - 'Invalid option: expected one of "planned"|"in_progress"|"completed"'
+                invalidType:
+                  summary: Unknown type
+                  value:
+                    message: 'type: Invalid option: expected one of "book"|"movie"|"series"|"game"'
+                    errors:
+                      type:
+                        - 'Invalid option: expected one of "book"|"movie"|"series"|"game"'
                 invalidSortBy:
                   summary: Unknown sort field
                   value:
