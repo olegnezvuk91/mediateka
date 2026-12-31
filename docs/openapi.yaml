@@ -171,6 +171,8 @@ paths:
       description: |
         Returns one page of the current user's items, the newest first.
 
+        With `sortBy=rating`, items are sorted by rating. Items without a rating are always last, and items with the same rating are listed the newest first.
+
         Unknown query parameters are ignored without an error. For example, `GET /media?type=book` returns items of all types.
       security:
         - session: []
@@ -180,6 +182,20 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sortBy
+          in: query
+          description: Sort items by this field. Without it, the newest items come first.
+          schema:
+            type: string
+            enum: [rating]
+        # The default is only in the text: Swagger UI fills in a schema default,
+        # and sortOrder without sortBy gets 400.
+        - name: sortOrder
+          in: query
+          description: Sort direction, `desc` when omitted. Allowed only together with `sortBy`.
+          schema:
+            type: string
+            enum: [asc, desc]
         - name: page
           in: query
           description: Page number. A page after the last one has no items.
@@ -222,6 +238,25 @@ paths:
                     errors:
                       status:
                         - 'Invalid option: expected one of "planned"|"in_progress"|"completed"'
+                invalidSortBy:
+                  summary: Unknown sort field
+                  value:
+                    message: 'sortBy: Invalid input: expected "rating"'
+                    errors:
+                      sortBy: ['Invalid input: expected "rating"']
+                invalidSortOrder:
+                  summary: Unknown sort direction
+                  value:
+                    message: 'sortOrder: Invalid option: expected one of "asc"|"desc"'
+                    errors:
+                      sortOrder:
+                        - 'Invalid option: expected one of "asc"|"desc"'
+                sortOrderWithoutSortBy:
+                  summary: Sort direction without a sort field
+                  value:
+                    message: "sortOrder: sortOrder requires sortBy"
+                    errors:
+                      sortOrder: ["sortOrder requires sortBy"]
         "401":
           $ref: "#/components/responses/Unauthorized"
     post:
