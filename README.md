@@ -43,6 +43,22 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
 The demo user has 44 media items.
 
+## API documentation
+
+Start the server, then open:
+
+- `http://localhost:3000/docs`: the Swagger UI page. It describes the endpoints and sends real requests to the running server.
+- `http://localhost:3000/openapi.yaml`: the OpenAPI file, for example to import into an HTTP client.
+
+Both addresses work without a login. The source is `docs/openapi.yaml`. Restart the server after you change it.
+
+The server checks this file at startup and does not start if the file is missing or invalid. The check does not cover every OpenAPI rule. Known limits:
+
+- The rules for a unique `operationId`, path parameters and declared security schemes skip operations inside `callbacks` and path items written as a `$ref`.
+- A `$ref` to another file is not followed, so a path parameter behind it counts as not declared.
+- A `default` outside its `enum`, an example that does not match its schema, and two paths that differ only in the parameter name are not reported.
+- The check does not compare the description with the code.
+
 ## Try it with curl
 
 The API uses a session cookie. Log in and save the cookie to `cookies.txt`:
