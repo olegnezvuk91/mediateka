@@ -5,6 +5,7 @@ REST API for personal media lists. Each request goes router â†’ `authenticate` â
 ## Docs
 
 - `PRD.md`: product scope, business rules and open questions. Read it before you add or change a feature, a validation limit, or how status, rating and completion date behave. If the task depends on an open question, ask the user.
+- `ROADMAP.md`: planned tasks in priority order. Read it when you choose the next task or start a planned one.
 
 ## Reuse these
 
